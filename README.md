@@ -130,7 +130,7 @@ Once a face is analyzed, the predictions (gender, confidence, age range) are pas
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/YOUR_USERNAME/facial-age-gender-analyzer.git
+git clone https://github.com/meghasc2005/facial-age-gender-analyzer.git
 cd facial-age-gender-analyzer
 ```
 
