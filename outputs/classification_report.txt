@@ -1,0 +1,10 @@
+Test Accuracy: 0.7859
+
+              precision    recall  f1-score   support
+
+        Male       0.76      0.87      0.81      2516
+      Female       0.83      0.69      0.76      2305
+
+    accuracy                           0.79      4821
+   macro avg       0.79      0.78      0.78      4821
+weighted avg       0.79      0.79      0.78      4821

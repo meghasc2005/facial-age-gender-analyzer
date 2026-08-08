@@ -1,0 +1,9 @@
+venv/
+.env
+data/
+outputs/*.npy
+models/*.h5
+__pycache__/
+*.pyc
+.DS_Store
+app/temp_input.jpg
