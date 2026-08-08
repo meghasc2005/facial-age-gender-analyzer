@@ -1,10 +1,10 @@
-# 🧑 Facial Age & Gender Analyzer
+# Facial Age & Gender Analyzer
 
 A CNN + GenAI-powered facial analysis tool that predicts **age** and **gender** from a photo, detects whether an uploaded image is a real human face (rejecting cartoons/illustrations), and generates a natural-language demographic report using an LLM. Built as a capstone project for the Samsung Innovation Campus course.
 
 ---
 
-## 📌 What This Project Does
+## What This Project Does
 
 1. Takes an image (upload or live webcam capture)
 2. Detects whether the image contains a **real human face** — if not (e.g. a cartoon character), it explicitly says so instead of guessing
@@ -16,7 +16,7 @@ A CNN + GenAI-powered facial analysis tool that predicts **age** and **gender** 
 
 ---
 
-## 📂 Dataset
+## Dataset
 
 **[UTKFace Dataset](https://susanqq.github.io/UTKFace/)** — a large-scale face dataset with images labeled by age, gender, and ethnicity, based on filename encoding: `[age]_[gender]_[race]_[timestamp].jpg`, where gender is `0 = male` and `1 = female`.
 
@@ -37,7 +37,7 @@ A CNN + GenAI-powered facial analysis tool that predicts **age** and **gender** 
 
 ---
 
-## 🛠️ Data Processing
+##  Data Processing
 
 1. Parsed each filename to extract `age` and `gender` labels
 2. Loaded images with OpenCV, resized to 128×128, normalized pixel values to [0, 1]
@@ -48,7 +48,7 @@ A CNN + GenAI-powered facial analysis tool that predicts **age** and **gender** 
 
 ---
 
-## 🧠 Model Architecture
+##  Model Architecture
 
 ### Gender Classification (CNN)
 A custom convolutional neural network trained from scratch:
@@ -70,7 +70,7 @@ This two-phase transfer learning approach improved age prediction MAE from **~11
 
 ---
 
-## 📊 Evaluation Results
+##  Evaluation Results
 
 ### Gender Classification
 
@@ -108,7 +108,7 @@ Age estimation is a substantially harder task than binary gender classification.
 
 ---
 
-## 🃏 Cartoon / Non-Human Detection
+## Cartoon / Non-Human Detection
 
 Before running any prediction, the app checks whether the uploaded image contains a real human face using **OpenCV's Haar Cascade face detector**. If no real face is detected (e.g., a cartoon character like Mickey Mouse), the app does not attempt to guess age/gender — instead, the LLM generates a report explicitly explaining that the image appears to be a cartoon/illustration and that the model only works on real human faces.
 
@@ -118,7 +118,7 @@ Before running any prediction, the app checks whether the uploaded image contain
 
 ---
 
-## 🤖 LLM-Generated Reports & Q&A
+## LLM-Generated Reports & Q&A
 
 Once a face is analyzed, the predictions (gender, confidence, age range) are passed to an LLM (**Llama 3.1 8B via Groq's API**) which generates a natural-language demographic report. Users can also ask follow-up questions about the analysis (e.g. "How confident is this prediction?") through a built-in chat interface.
 
@@ -126,7 +126,7 @@ Once a face is analyzed, the predictions (gender, confidence, age range) are pas
 
 ---
 
-## 🖥️ How to Run Locally
+## How to Run Locally
 
 ### 1. Clone the repo
 ```bash
@@ -160,7 +160,7 @@ Open the local URL shown in the terminal (typically `http://127.0.0.1:7860`).
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 facial-age-gender-analyzer/
@@ -185,7 +185,7 @@ facial-age-gender-analyzer/
 
 ---
 
-## ⚠️ Limitations & Future Work
+##  Limitations & Future Work
 
 - **Age accuracy:** ~8.8 years MAE is workable but not precise; larger/more diverse training data or a more advanced pretrained face-embedding model (e.g. FaceNet, ArcFace) could improve this further.
 - **Gender bias:** slightly lower recall on the Female class — could be improved with class-weighted loss or more balanced sampling.
@@ -194,7 +194,7 @@ facial-age-gender-analyzer/
 
 ---
 
-## 🎓 Built For
+##  Built For
 
 Samsung Innovation Campus — Capstone Project
 **Topic:** Facial Age & Gender Analyzer (CNN: Face Classification | NLP/GenAI: Demographic Report Generation)
