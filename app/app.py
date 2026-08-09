@@ -8,6 +8,7 @@ import numpy as np
 from tensorflow.keras.models import load_model
 from cartoon_detector import is_real_human_face
 from llm_report import generate_report, answer_question
+from emotion_detector import detect_emotion
 
 GENDER_MODEL_PATH = os.path.join(os.path.dirname(__file__), '..', 'models', 'gender_model.h5')
 AGE_MODEL_PATH = os.path.join(os.path.dirname(__file__), '..', 'models', 'age_model.h5')
@@ -57,14 +58,16 @@ def analyze_image(image):
     gender_confidence = gender_pred_prob if gender == 1 else 1 - gender_pred_prob
     age_pred = age_model.predict(img_batch)[0][0]
     age_estimate = int(round(age_pred))
-    age_margin = 5   # based on model's measured MAE on test set
+    age_margin = 5
+    dominant_emotion, emotion_scores = detect_emotion(temp_path)
 
     report = generate_report(
         is_human=True,
         gender=gender,
         gender_confidence=gender_confidence,
         age_estimate=age_estimate,
-        age_margin=age_margin
+        age_margin=age_margin,
+        emotion=dominant_emotion
     )
     last_context["text"] = report
 

@@ -7,7 +7,7 @@ api_key = os.getenv("GROQ_API_KEY")
 print("API key loaded:", bool(api_key))
 
 client = Groq(api_key=api_key)
-def generate_report(is_human, gender=None, gender_confidence=None, age_estimate=None, age_margin=None):
+def generate_report(is_human, gender=None, gender_confidence=None, age_estimate=None, age_margin=None, emotion=None):
     if not is_human:
         prompt = """
         The uploaded image was analyzed and no real human face was detected.
@@ -23,16 +23,19 @@ def generate_report(is_human, gender=None, gender_confidence=None, age_estimate=
         if age_estimate and age_margin:
             age_range_text = f"Estimated age: {age_estimate} years (typical margin of error: ±{age_margin} years, so likely range {age_estimate - age_margin}-{age_estimate + age_margin})"
 
+        emotion_text = f"Detected emotion: {emotion}" if emotion else ""
+
         prompt = f"""
         A facial analysis model detected a real human face in the uploaded image.
         Predicted gender: {gender_label} (confidence: {gender_confidence:.1%})
         {age_range_text}
+        {emotion_text}
 
         Write a short, professional 3-4 sentence demographic report summarizing
         these findings for a general audience. Clearly state the age as a range
         (not a single fixed number) to reflect real-world model uncertainty.
-        Mention the gender confidence level and note that predictions are
-        AI-based estimates, not certainties.
+        Mention the gender confidence level, the detected emotion, and note that
+        predictions are AI-based estimates, not certainties.
         """
 
     response = client.chat.completions.create(
