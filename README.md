@@ -1,14 +1,10 @@
-# Facial Age & Gender Analyzer
+#  Facial Age & Gender Analyzer
 
 A CNN + GenAI-powered facial analysis tool that predicts **age**, **gender**, and **emotion** from a photo, detects whether an uploaded image is a real human face (rejecting cartoons/illustrations), and generates a natural-language demographic report using an LLM. Built as a capstone project for the Samsung Innovation Campus course.
 
 ---
 
-<<<<<<< HEAD
 ##  What This Project Does
-=======
-## What This Project Does
->>>>>>> 18cf3c1cab65dbc76e9d882f3dc99b553850d354
 
 1. Takes an image (upload or live webcam capture)
 2. Detects whether the image contains a **real human face** — if not (e.g. a cartoon character), it explicitly says so instead of guessing
@@ -21,7 +17,7 @@ A CNN + GenAI-powered facial analysis tool that predicts **age**, **gender**, an
 
 ---
 
-## Dataset
+##  Dataset
 
 **[UTKFace Dataset](https://susanqq.github.io/UTKFace/)** — a large-scale face dataset with images labeled by age, gender, and ethnicity, based on filename encoding: `[age]_[gender]_[race]_[timestamp].jpg`, where gender is `0 = male` and `1 = female`.
 
@@ -53,11 +49,7 @@ A CNN + GenAI-powered facial analysis tool that predicts **age**, **gender**, an
 
 ---
 
-<<<<<<< HEAD
-## Model Architecture
-=======
 ##  Model Architecture
->>>>>>> 18cf3c1cab65dbc76e9d882f3dc99b553850d354
 
 ### Gender Classification (CNN)
 A custom convolutional neural network trained from scratch:
@@ -82,11 +74,7 @@ Emotion is detected using **DeepFace**, an open-source facial analysis library, 
 
 ---
 
-<<<<<<< HEAD
-## Evaluation Results
-=======
 ##  Evaluation Results
->>>>>>> 18cf3c1cab65dbc76e9d882f3dc99b553850d354
 
 ### Gender Classification
 
@@ -124,7 +112,7 @@ Age estimation is a substantially harder task than binary gender classification.
 
 ---
 
-## Cartoon / Non-Human Detection
+##  Cartoon / Non-Human Detection
 
 Before running any prediction, the app checks whether the uploaded image contains a real human face using **OpenCV's Haar Cascade face detector**. If no real face is detected (e.g., a cartoon character like Mickey Mouse), the app does not attempt to guess age/gender — instead, the LLM generates a report explicitly explaining that the image appears to be a cartoon/illustration and that the model only works on real human faces.
 
@@ -134,11 +122,7 @@ Before running any prediction, the app checks whether the uploaded image contain
 
 ---
 
-<<<<<<< HEAD
-## Emotion Detection
-=======
-## LLM-Generated Reports & Q&A
->>>>>>> 18cf3c1cab65dbc76e9d882f3dc99b553850d354
+##  Emotion Detection
 
 In addition to age and gender, the app detects the dominant emotion expressed in the uploaded face (e.g. happy, sad, neutral, angry) using DeepFace, and includes this in the generated report alongside the demographic estimates.
 
@@ -146,8 +130,7 @@ In addition to age and gender, the app detects the dominant emotion expressed in
 
 ---
 
-<<<<<<< HEAD
-##  LLM-Generated Reports & Q&A
+## LLM-Generated Reports & Q&A
 
 Once a face is analyzed, the predictions (gender, confidence, age range, emotion) are passed to an LLM (**Llama 3.1 8B via Groq's API**) which generates a natural-language demographic report. Users can also ask follow-up questions about the analysis (e.g. "How confident is this prediction?") through a built-in chat interface.
 
@@ -156,13 +139,10 @@ Once a face is analyzed, the predictions (gender, confidence, age range, emotion
 ---
 
 ##  How to Run Locally
-=======
-## How to Run Locally
->>>>>>> 18cf3c1cab65dbc76e9d882f3dc99b553850d354
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/meghasc2005/facial-age-gender-analyzer.git
+git clone https://github.com/YOUR_USERNAME/facial-age-gender-analyzer.git
 cd facial-age-gender-analyzer
 ```
 
@@ -218,11 +198,7 @@ facial-age-gender-analyzer/
 
 ---
 
-<<<<<<< HEAD
-## Limitations & Future Work
-=======
 ##  Limitations & Future Work
->>>>>>> 18cf3c1cab65dbc76e9d882f3dc99b553850d354
 
 - **Age accuracy:** ~8.8 years MAE is workable but not precise; larger/more diverse training data or a more advanced pretrained face-embedding model (e.g. FaceNet, ArcFace) could improve this further.
 - **Gender bias:** slightly lower recall on the Female class — could be improved with class-weighted loss or more balanced sampling.
@@ -231,11 +207,7 @@ facial-age-gender-analyzer/
 
 ---
 
-<<<<<<< HEAD
-## Built For
-=======
 ##  Built For
->>>>>>> 18cf3c1cab65dbc76e9d882f3dc99b553850d354
 
 Samsung Innovation Campus — Capstone Project
 **Topic:** Facial Age & Gender Analyzer (CNN: Face Classification | NLP/GenAI: Demographic Report Generation)
